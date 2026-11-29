@@ -1,4 +1,5 @@
 var form = document.getElementById("pizzaForm");
+var qtyinput = document.getElementById("pizzaqty")
 
 function calculateorder() {
     var sizes = document.getElementsByName("size");
@@ -11,10 +12,16 @@ function calculateorder() {
             baseprice = Number(sizes[i].getAttribute("data-price"));
         }
     }
+
+    var quantity = Number(qtyinput.value);
+    var totalprice = baseprice * quantity;
+
     document.getElementById("displaysize").textContent = selectedSize;
-    document.getElementById("displaytotal").textContent = baseprice.toFixed(2);
+    document.getElementById("displaytotal").textContent = totalprice.toFixed(2);
 }
 
 form.addEventListener("change", calculateorder);
+qtyinput.addEventListener("input", calculateorder);
 
 calculateorder();
+
