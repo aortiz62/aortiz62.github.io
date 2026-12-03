@@ -6,7 +6,7 @@ btn.addEventListener("click", function() {
     let url = "https://api.open-meteo.com/v1/forecast?latitude=52.52&longitude=13.41&current=temperature_2m,wind_speed_10m&hourly=temperature_2m,relative_humidity_2m,wind_speed_10m";
 
     statusMsg.textContent = "loading...";
-    statusMsg.classname = "";
+    statusMsg.className = "";
     output.innerHTML = "";
     btn.disabled = true;
 
@@ -27,10 +27,10 @@ btn.addEventListener("click", function() {
        card.className = "card";
 
         let p1 = document.createElement("p");
-         p1.textContent = "temp: " + temp + "°F";
+         p1.textContent = "temp: " + temp + "°C";
 
         let p2 = document.createElement("p");
-        p2.textContent = "wind: " + wind + " mph";
+        p2.textContent = "wind: " + wind + " km/h";
 
         card.appendChild(p1);
         card.appendChild(p2);
