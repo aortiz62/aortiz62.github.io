@@ -1,0 +1,30 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #e9ecef;
+}
+
+.box {
+    width: 320px;
+    margin: 50px auto;
+    padding: 20px;
+    background-color: white;
+    border: 1px solid #ccc;
+}
+
+button {
+    padding: 8px 12px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.error {
+    color: red;
+    font-weight: bold;
+}
+
+.card {
+    margin-top: 15px;
+    padding: 12px;
+    border: 1px solid #333;
+    background-color: #f8f9fa;
+}
