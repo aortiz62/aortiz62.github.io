@@ -13,12 +13,26 @@ function calculateorder() {
         }
     }
 
+    var toppings = document.getElementsByName("topping");
+    var chosentoppings = [];
+    for (var j = 0; j < toppings.length; j++) {
+        if (toppings[j].checked) {
+            chosentoppings.push(toppings[j].value);
+        }
+    }
+
     var quantity = Number(qtyinput.value);
     if (quantity < 1) {
         quantity = 1;
     }
 
     var totalprice = baseprice * quantity;
+
+    if (chosentoppings.length > 0) {
+        document.getElementById("displaytoppings").textContent = chosentoppings.join(", ");
+    } else {
+        document.getElementById("displaytoppings").textContent = "none";
+    }
 
     document.getElementById("displaysize").textContent = selectedSize;
     document.getElementById("displaytotal").textContent = totalprice.toFixed(2);
