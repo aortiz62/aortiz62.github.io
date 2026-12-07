@@ -13,7 +13,7 @@ function calculateorder() {
         }
     }
 
-    var toppings = document.getElementsByName("topping");
+    var toppings = document.getElementsByName("toppings");
     var chosentoppings = [];
     for (var j = 0; j < toppings.length; j++) {
         if (toppings[j].checked) {
