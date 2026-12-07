@@ -1,4 +1,4 @@
-var form = document.getElementById("pizzaForm");
+var form = document.getElementById("pizzaform");
 var qtyinput = document.getElementById("pizzaqty")
 
 function calculateorder() {
