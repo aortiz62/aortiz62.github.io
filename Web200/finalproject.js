@@ -14,6 +14,10 @@ function calculateorder() {
     }
 
     var quantity = Number(qtyinput.value);
+    if (quantity < 1) {
+        quantity = 1;
+    }
+
     var totalprice = baseprice * quantity;
 
     document.getElementById("displaysize").textContent = selectedSize;
