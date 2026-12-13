@@ -5,22 +5,33 @@ body {
     max-width: 600px;
     margin: 20px auto;
     padding: 15px;
+    line-height: 1.5;
 }
 h1 {
     text-align: center;
     color: #c0392b;
+    margin-bottom: 20px;
 }
 .section {
     background-color: #ffffff;
     border: 1px solid #cccccc;
     padding: 15px;
     margin-bottom: 15px;
+    border-radius: 6px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
 }
 h2 {
     margin-top: 0;
     font-size: 18px;
     border-bottom: 1px solid #eeeeee;
     padding-bottom: 5px;
+    margin-bottom: 12px
+}
+
+label {
+    display: inline-block;
+    margin-bottom: 5px;
+    cursor: pointer;
 }
 
 input[type="text"],
@@ -31,7 +42,18 @@ textarea {
     padding: 6px;
     margin-top: 4px;
     border: 1px solid #cccccc;
+    border-radius: 4px;
+    font-size: 14px;
 }
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="tel"]:focus,
+textarea:focus {
+    border-color: #c0392b;
+    outline: none;
+}
+
 .summary {
     background-color: #fff8f6;
     border-color: #c0392b;
@@ -45,6 +67,8 @@ button {
     font-size: 16px;
 }
 input[type="number"] {
+    border: 1px solid #cccccc;
+    border-radius: 4px;
     width: 60px;
     padding: 4px;
 }
