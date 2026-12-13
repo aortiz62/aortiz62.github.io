@@ -44,5 +44,10 @@ function calculateorder() {
 form.addEventListener("change", calculateorder);
 qtyinput.addEventListener("input", calculateorder);
 
-calculateorder();
-
+form.addEventListener("submit", function(event) {
+    event.preventDefault();
+    var customername = document.getElementById("custname").value;
+    var total = document.getElementById("displaytotal").textContent;
+    alert("Thank you, " + customername + "! Your order total is $" + total + ".");
+});
+    calculateorder();
