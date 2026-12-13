@@ -15,6 +15,8 @@ function calculateorder() {
 
     var toppings = document.getElementsByName("toppings");
     var chosentoppings = [];
+    var toppingprice = 1.50;
+
     for (var j = 0; j < toppings.length; j++) {
         if (toppings[j].checked) {
             chosentoppings.push(toppings[j].value);
@@ -26,7 +28,8 @@ function calculateorder() {
         quantity = 1;
     }
 
-    var totalprice = baseprice * quantity;
+    var toppingscost = chosentoppings.length * toppingprice;
+    var totalprice = (baseprice + toppingscost) * quantity;
 
     if (chosentoppings.length > 0) {
         document.getElementById("displaytoppings").textContent = chosentoppings.join(", ");
