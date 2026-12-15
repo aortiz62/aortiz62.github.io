@@ -1,6 +1,42 @@
 var form = document.getElementById("pizzaform");
 var qtyinput = document.getElementById("pizzaqty")
 
+function loadmenu() {
+    var xhr = new XMLHttpRequest();
+    xhr.open("GET", "finalproject.json", true);
+    
+    xhr.onload = function() {
+        if (xhr.status === 200) {
+            var data = JSON.parse(xhr.responseText);
+
+            var sizebox = document.getElementById("sizeoptions");
+            var sizehtml = "";
+            
+            for (var i = 0; i < data.sizes.length; i++) {
+                var checked = "";
+                if (i ===0) {
+                checked = "checked";
+                }
+                sizehtml = sizehtml + '<label><input type="radio" name="size" value="' + data.sizes[i].name + '" data-price="' + data.sizes[i].price + '" ' + checked + '> ' + data.sizes[i].name + ' ($' + data.sizes[i].price.toFixed(2) + ')</label><br>';
+            }
+            sizebox.innerHTML = sizehtml;
+
+            var toppingbox = document.getElementById("toppingoptions");
+            var toppinghtml = "";
+
+            for (var j = 0; j < data.toppings.length; j++) {
+                toppinghtml = toppinghtml + '<label><input type="checkbox" name="toppings" value="' + data.toppings[j].name + '"> ' + data.toppings[j].name + '</label><br>';
+
+            }
+            toppingbox.innerHTML = toppinghtml;
+            
+            calculateorder();
+        }
+    };
+
+    xhr.send();
+}
+
 function calculateorder() {
     var sizes = document.getElementsByName("size");
     var selectedSize = "";
@@ -50,4 +86,5 @@ form.addEventListener("submit", function(event) {
     var total = document.getElementById("displaytotal").textContent;
     alert("Thank you, " + customername + "! Your order total is $" + total + ".");
 });
-    calculateorder();
+
+loadmenu();

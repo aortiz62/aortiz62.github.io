@@ -1,0 +1,16 @@
+{
+    "sizes": [
+        { "name": "Small", "price": 10},
+        { "name": "Medium", "price": 15},
+        { "name": "Large", "price": 20},
+        { "name": "Extra Large", "price": 25}
+    ],
+    "toppings": [
+        "Pepperoni",
+        "sausage",
+        "mushrooms",
+        "bacon",
+        "five cheese",
+        "onions"
+    ]
+}
