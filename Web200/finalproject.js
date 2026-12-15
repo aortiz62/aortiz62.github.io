@@ -65,7 +65,9 @@ function calculateorder() {
     }
 
     var toppingscost = chosentoppings.length * toppingprice;
-    var totalprice = (baseprice + toppingscost) * quantity;
+    var subtotal = (baseprice + toppingscost) * quantity;
+    var tax = subtotal * 0.10;
+    var totalprice = subtotal + tax;
 
     if (chosentoppings.length > 0) {
         document.getElementById("displaytoppings").textContent = chosentoppings.join(", ");
@@ -74,6 +76,8 @@ function calculateorder() {
     }
 
     document.getElementById("displaysize").textContent = selectedSize;
+    document.getelementById("displaysubtotal").textContent = subtotal.toFixed(2);
+    document.getElementById("displaytax").textContent = tax.toFixed(2);
     document.getElementById("displaytotal").textContent = totalprice.toFixed(2);
 }
 
