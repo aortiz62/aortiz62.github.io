@@ -25,7 +25,7 @@ function loadmenu() {
             var toppinghtml = "";
 
             for (var j = 0; j < data.toppings.length; j++) {
-                toppinghtml = toppinghtml + '<label><input type="checkbox" name="toppings" value="' + data.toppings[j].name + '"> ' + data.toppings[j].name + '</label><br>';
+                toppinghtml = toppinghtml + '<label><input type="checkbox" name="toppings" value="' + data.toppings[j] + '"> ' + data.toppings[j] + '</label><br>';
 
             }
             toppingbox.innerHTML = toppinghtml;
@@ -76,7 +76,7 @@ function calculateorder() {
     }
 
     document.getElementById("displaysize").textContent = selectedSize;
-    document.getelementById("displaysubtotal").textContent = subtotal.toFixed(2);
+    document.getElementById("displaysubtotal").textContent = subtotal.toFixed(2);
     document.getElementById("displaytax").textContent = tax.toFixed(2);
     document.getElementById("displaytotal").textContent = totalprice.toFixed(2);
 }
@@ -85,10 +85,36 @@ form.addEventListener("change", calculateorder);
 qtyinput.addEventListener("input", calculateorder);
 
 form.addEventListener("submit", function(event) {
-    event.preventDefault();
-    var customername = document.getElementById("custname").value;
-    var total = document.getElementById("displaytotal").textContent;
-    alert("Thank you, " + customername + "! Your order total is $" + total + ".");
-});
+  event.preventDefault();
 
+  var orderdata = {
+    customername: document.getElementById("custname").value,
+    email: document.getElementById("custemail").value,
+    phone: document.getElementById("custphone").value,
+    address: document.getElementById("custaddress").value,
+    notes: document.getElementById("ordernotes").value,
+    size: document.getElementById("displaysize").textContent,
+    toppings: document.getElementById("displaytoppings").textContent,
+    quantity: Number(qtyinput.value),
+    subtotal: document.getElementById("displaysubtotal").textContent,
+    tax: document.getElementById("displaytax").textContent,
+    total: document.getElementById("displaytotal").textContent
+  };
+
+  var jsondata = JSON.stringify(orderdata);
+
+  var xhr = new XMLHttpRequest();
+  xhr.open("POST", "https://typicode.com", true);
+  xhr.setRequestHeader("Content-Type", "application/json");
+
+  xhr.onload = function() {
+    if (xhr.status === 201 || xhr.status === 200) {
+      var confirmbox = document.getElementById("orderconfirmation");
+      confirmbox.innerHTML = "<p><strong>order submitted!</strong> thank you, " + orderdata.customername + ". your total with tax is $" + orderdata.total + ".</p>";
+      console.log("submitted json:", jsondata);
+    }
+  };
+
+  xhr.send(jsondata);
+});
 loadmenu();
